@@ -1,36 +1,40 @@
-group 'io.flutter.plugins.deviceinfo'
-version '1.0-SNAPSHOT'
+group = "io.flutter.plugins.deviceinfo"
+version = "3.0.0-SNAPSHOT"
 
 buildscript {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.6.1'
+        classpath("com.android.tools.build:gradle:8.1.0")
     }
 }
 
-rootProject.allprojects {
+allprojects {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 }
 
-apply plugin: 'com.android.library'
+apply plugin: "com.android.library"
 
 android {
-
-    namespace 'io.flutter.plugins.deviceinfo'
-    compileSdkVersion 29
+    namespace = "io.flutter.plugins.deviceinfo"
+    compileSdk = 35
 
     defaultConfig {
-        minSdkVersion 16
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        minSdk = 16
     }
-    lintOptions {
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    lint {
         disable 'InvalidPackage'
     }
 }
